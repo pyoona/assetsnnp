@@ -975,6 +975,8 @@ html.ipad .ls{display:inline}
   html:not(.tab) main .top .modes .savebox button,html:not(.tab) main .top .modes .bgrp #bb,html:not(.tab) main .top .modes .bgrp #bo{padding:7px 8px!important;font-size:12px!important}
   html:not(.tab) main .top .modes .sidew #stats{gap:8px;padding:4px 8px;font-size:12px}
   html:not(.tab) main .top .modes .sidew #stats *{font-size:12px}
+}
+@media(min-width:641px){
   /* แท็บเล็ต: กด Filter แล้วเปิดกล่องเป็น popup กลางจอ */
   html.tab #fbox{position:fixed;left:8px;top:var(--ftop,64px);transform:none;z-index:70;max-height:calc(100vh - var(--ftop,64px) - 10px);overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 40px rgba(15,23,42,.35);padding:22px 12px 10px;display:none}
   html.tab #fbox.show{display:block}
@@ -983,13 +985,12 @@ html.ipad .ls{display:inline}
   html.tab main .top .modes{z-index:71}
   html.tab #fwrap{display:block}
   html.tab #fres{width:100%}
-  /* แท็บเล็ต: รายการด้านซ้าย 1 แถวต่อ 1 เครื่อง */
-  html.tab #grid.grid{grid-template-columns:fit-content(460px) minmax(0,1fr)!important}
-  html.tab #grid .it{display:flex;align-items:baseline;gap:6px;white-space:nowrap;padding:4px 8px}
-  html.tab #grid .it b{display:inline;flex:0 0 auto;font-size:12.5px}
-  html.tab #grid .it span{flex:0 0 auto;font-size:11.5px}
-  html.tab #grid .list{overflow-x:auto;min-width:200px}
-  html.tab #grid .list .head,html.tab #grid .it{width:max-content;min-width:100%}
+  /* คอม + แท็บเล็ต: รายการด้านซ้าย 1 แถวต่อ 1 เครื่อง แสดงชื่อเต็ม */
+  html #grid.grid{grid-template-columns:fit-content(300px) minmax(0,1fr)!important}
+  html #grid .it{padding:4px 8px}
+  html #grid .it b{font-size:12.5px}
+  html #grid .it span{font-size:11.5px}
+  html #grid .list{min-width:200px}
 
   /* แท็บเล็ต: ปรับพื้นที่กล่อง Filter ให้พอดีกับข้อมูล */
   html.tab #fbox{width:max-content;min-width:300px;max-width:96vw;flex:none}
@@ -1024,6 +1025,20 @@ html.ipad .ls{display:inline}
 #msg#msg{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);z-index:90;margin:0;padding:14px 26px;font-size:16px;font-weight:600;white-space:normal;width:auto;max-width:min(560px,90vw);text-align:center;flex:none;background:#fff;border:2px solid currentColor;border-radius:12px;box-shadow:0 12px 36px rgba(15,23,42,.28);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none;color:#334155}
 #msg#msg.ok{color:var(--ok)}#msg#msg.bad{color:var(--err)}
 #msg#msg.show{display:block;opacity:1;visibility:visible;pointer-events:auto;cursor:pointer}
+
+/* ===== คอม/Notebook: ตัวหนังสือในกล่อง Filter ลด 1px ===== */
+@media(min-width:641px){
+  html:not(.tab) #fbox .fgh{font-size:13px}
+  html:not(.tab) #fbox .fg>b{font-size:11.5px}
+  html:not(.tab) #fbox .fo label,html:not(.tab) #fbox .fo .lf,html:not(.tab) #fbox .fo .ls{font-size:12.5px}
+  html:not(.tab) #fbox .fsel,html:not(.tab) #fbox .fsel option{font-size:12px}
+  html:not(.tab) #fbox .fh button{font-size:11.5px}
+}
+
+/* ===== ทุกอุปกรณ์: รายการเครื่อง รหัส+ชื่อ บรรทัดเดียว · ถ้ายาวไม่พอดี ชื่อขึ้นบรรทัดที่ 2 (แสดงเต็ม ไม่ตัด) ===== */
+#grid .it{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:0;white-space:normal}
+#grid .it b{display:inline;flex:0 0 auto;white-space:nowrap}
+#grid .it span{flex:0 1 auto;min-width:0;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
