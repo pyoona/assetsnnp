@@ -958,36 +958,38 @@ html.ipad .ls{display:inline}
   html.tab #fbox{position:fixed;left:8px;top:var(--ftop,64px);transform:none;z-index:70;max-height:calc(100vh - var(--ftop,64px) - 10px);overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 40px rgba(15,23,42,.35);padding:22px 12px 10px;display:none}
   html.tab #fbox.show{display:block}
   html.tab #fbkd{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:69}
-  html.tab #fbox #fclose{position:absolute;right:6px;top:4px;width:22px;height:22px;padding:0;line-height:1;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;z-index:2}
+  html.tab #fbox #fclose{position:absolute;right:6px;top:4px;width:26px;height:26px;padding:0;line-height:1;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;z-index:2}
   html.tab main .top .modes{z-index:71}
   html.tab #fwrap{display:block}
   html.tab #fres{width:100%}
   /* แท็บเล็ต: รายการด้านซ้าย 1 แถวต่อ 1 เครื่อง */
-  html.tab #fres #grid.grid{grid-template-columns:240px minmax(0,1fr)}
-  html.tab #grid .it{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;padding:4px 8px}
+  html.tab #fres #grid.grid{grid-template-columns:fit-content(430px) minmax(0,1fr)}
+  html.tab #grid .it{display:flex;align-items:baseline;gap:6px;white-space:nowrap;padding:4px 8px}
   html.tab #grid .it b{display:inline;flex:0 0 auto;font-size:12.5px}
-  html.tab #grid .it span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+  html.tab #grid .it span{flex:0 0 auto;font-size:11.5px}
+  html.tab #grid .list{overflow-x:auto;min-width:200px}
+  html.tab #grid .list .head,html.tab #grid .it{width:max-content;min-width:100%}
 
   /* แท็บเล็ต: ปรับพื้นที่กล่อง Filter ให้พอดีกับข้อมูล */
-  html.tab #fbox{width:max-content;min-width:300px;max-width:94vw;flex:none}
-  html.tab #fbox .fg{grid-template-columns:90px minmax(0,1fr);column-gap:8px;padding:3px 0;align-items:center}
+  html.tab #fbox{width:max-content;min-width:300px;max-width:96vw;flex:none}
+  html.tab #fbox .fg{grid-template-columns:max-content minmax(0,1fr);column-gap:8px;padding:3px 0;align-items:center}
   html.tab #fbox .fo{gap:3px 10px;align-items:center;flex-wrap:nowrap;overflow:visible}
   html.tab #fbox .fo.v{display:flex;flex-wrap:nowrap;grid-template-columns:none;gap:3px 10px;align-items:center}
   /* วาดกล่อง checkbox เอง เพื่อให้ Safari/iPad กับ Chrome เว้นระยะเท่ากัน */
-  html.tab #fbox .fo input[type=checkbox]{-webkit-appearance:none;appearance:none;width:10px;height:10px;margin:0!important;padding:0!important;flex:0 0 auto;position:relative;top:1px;border:1px solid #64748b;border-radius:2px;background:#fff;cursor:pointer}
+  html.tab #fbox .fo input[type=checkbox]{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin:0!important;padding:0!important;flex:0 0 auto;position:relative;top:1px;border:1px solid #64748b;border-radius:2px;background:#fff;cursor:pointer}
   html.tab #fbox .fo input[type=checkbox]:checked{background:#0a3dff;border-color:#0a3dff}
-  html.tab #fbox .fo input[type=checkbox]:checked::after{content:'';position:absolute;left:2.5px;top:0.5px;width:3px;height:6px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);box-sizing:border-box}
+  html.tab #fbox .fo input[type=checkbox]:checked::after{content:'';position:absolute;left:3.5px;top:1px;width:4px;height:8px;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);box-sizing:border-box}
   html.tab #fbox .fo label{display:inline-flex;align-items:center;gap:2px;line-height:1.15;padding:1px 0}
   html.tab #fbox .fo label .lf,html.tab #fbox .fo label .ls,html.tab #fbox .fo label span{margin:0;padding:0}
   /* แท็บเล็ต: ตัวหนังสือในกล่อง Filter ลด 4px */
-  html.tab #fbox .fgh{font-size:10px!important;margin:6px 0 2px!important;padding:0 2px 1px!important}
-  html.tab #fbox label,html.tab #fbox label.lic{font-size:9.5px!important}
-  html.tab #fbox .fg>b{font-size:8.5px!important}
-  html.tab #fbox .fsel,html.tab #fbox .fsel option{font-size:9px!important}
-  html.tab #fbox .lf,html.tab #fbox .ls{font-size:9.5px!important}
+  html.tab #fbox .fgh{font-size:14px!important;margin:6px 0 2px!important;padding:0 2px 1px!important}
+  html.tab #fbox label,html.tab #fbox label.lic{font-size:14px!important}
+  html.tab #fbox .fg>b{font-size:14px!important}
+  html.tab #fbox .fsel,html.tab #fbox .fsel option{font-size:14px!important}
+  html.tab #fbox .lf,html.tab #fbox .ls{font-size:14px!important}
   /* แท็บเล็ต: ปุ่มบนหัว Filter อยู่แถวเดียว ย่อขนาดตามความกว้าง */
   html.tab #fbox .fh{flex-wrap:nowrap!important;gap:3px!important;container-type:inline-size}
-  html.tab #fbox .fh button{flex:1 1 auto;min-width:0;white-space:nowrap;padding:3px 3px!important;font-size:9.5px!important;font-size:min(9.5px,2.7cqw)!important;min-height:0!important;line-height:1.3;border-width:1.5px!important}
+  html.tab #fbox .fh button{flex:1 1 auto;min-width:0;white-space:nowrap;padding:4px 6px!important;font-size:14px!important;min-height:0!important;line-height:1.3;border-width:1.5px!important}
 }
 </style>
 </head>
