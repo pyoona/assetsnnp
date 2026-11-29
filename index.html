@@ -1052,6 +1052,20 @@ html.ipad .ls{display:inline}
 @media(min-width:641px){
   html.tab #hist table.hnote,html.tab #hist table.hnote th,html.tab #hist table.hnote td,html.tab #hist table.hnote td *{font-size:13px!important}
 }
+
+/* หัวข้อหน้าต่าง: เผื่อพื้นที่สระบน/วรรณยุกต์ กัน Safari ทิ้งเศษตัวอักษรเดิมค้าง */
+#hist .hd #hdt{display:inline-block;line-height:1.6;padding:3px 0 1px;transform:translateZ(0)}
+
+/* ===== หน้าจอคอม: เลื่อนขึ้นลงแล้ว แถวปุ่มบนกล่อง Filter และหัว "xxx รายการ" ค้างอยู่กับที่ ===== */
+@media(min-width:641px){
+  html:not(.tab) #fbox .fh{position:sticky;top:var(--mh,56px);z-index:5;background:#fff;margin:0 0 6px;padding:6px 0 8px;box-shadow:0 1px 0 #e2e8f0}
+  html:not(.tab) #grid .list .head{position:sticky;top:0;z-index:3;background:#fff}
+  html:not(.tab) #grid #left{position:sticky;top:calc(var(--mh,56px) + 6px);align-self:start;z-index:4}
+  html:not(.tab) #grid .list{max-height:calc(100vh - var(--mh,56px) - 44px)}
+  html:not(.tab) #fwrap{align-items:stretch}
+  html:not(.tab) #fres{align-self:stretch;display:flex;flex-direction:column}
+  html:not(.tab) #fres>#grid{flex:1 1 auto;align-content:start;align-items:start}
+}
 </style>
 </head>
 <body>
@@ -2240,11 +2254,12 @@ function save(){
 $('sv').onclick=save;
 $('hs').onclick=()=>{
   if(!cur)return;
-  $('hdt').textContent='ประวัติการแก้ไข — '+cur.v[ASSET()];
+  $('hdt').textContent='ประวัติการแก้ไข — '+cur.v[ASSET()];const tk=++HTOK;
   $('hbd').innerHTML='<div class="empty">กำลังโหลด…</div>';$('hist').style.display='flex';
   GS.withSuccessHandler(rs=>{
+    if(tk!==HTOK||$('hist').style.display==='none')return;
     $('hbd').innerHTML=rs.length?'<table><tr><th>วันที่แก้ไข</th><th>ช่อง</th><th>ค่าเดิม → ค่าใหม่</th><th>ผู้แก้ไข</th></tr>'+rs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[2])}</td><td><span class="old">${esc(r[3])||'(ว่าง)'}</span> → <span class="new">${esc(r[4])||'(ว่าง)'}</span></td><td>${esc(r[5])}</td></tr>`).join('')+'</table>':'<div class="empty">ยังไม่มีประวัติการแก้ไข</div>';
-  }).withFailureHandler(e=>$('hbd').innerHTML='<div class="empty bad">'+esc(e.message)+'</div>').getHistory(cur.v[ASSET()]);
+  }).withFailureHandler(e=>{if(tk!==HTOK)return;$('hbd').innerHTML='<div class="empty bad">'+esc(e.message)+'</div>';}).getHistory(cur.v[ASSET()]);
 };
 // License (ว่าง) (หน้า Filter > MS Office): แสดงรายการจากชีต MS Office · ถ้าติ๊กรุ่น MS Office ไว้ จะแสดงเฉพาะรุ่นนั้น
 const licCb=()=>document.querySelector('#fbox input[data-lic]');
@@ -2310,13 +2325,15 @@ function spRender(){
   $('hbd').innerHTML=rows.length?'<table class="hall hspare"><tr>'+cols.map(c=>'<th>'+c[0]+'</th>').join('')+'</tr>'+show.map(k=>(sel==='ทั้งหมด'?'<tr class="sg"><td colspan="'+cols.length+'">'+esc(k)+' — '+gs[k].length+' เครื่อง</td></tr>':'')+gs[k].map(r=>'<tr>'+cols.map(c=>'<td'+(c[2]==='nt'?' class="nt"':'')+'>'+(c[2]===1?c[1](r):esc(c[1](r)))+'</td>').join('')+'</tr>').join('')).join('')+'</table>':'<div class="empty">ไม่มีเครื่องที่ตรงเงื่อนไข</div>';
 }
 new MutationObserver(()=>{if(!$('hdt').querySelector('.spt'))$('hist').querySelector('.box').classList.remove('spbox');}).observe($('hdt'),{childList:true});   // หน้าต่างอื่นใช้กล่องเดียวกัน: ถอดขนาดคงที่ออก
+let HTOK=0;new MutationObserver(()=>{const t=$('hdt').textContent;if(t!=='ประวัติแก้ไขทั้งหมด'&&t.indexOf('ประวัติการแก้ไข — ')!==0)HTOK++;}).observe($('hdt'),{childList:true,characterData:true,subtree:true});
 $('hdt').addEventListener('click',e=>{const b=e.target.closest('.spt button');if(!b||!SP)return;SP.sel=b.dataset.g;spRender();});
 
 // ประวัติแก้ไขทั้งหมด (หน้า Filter): ดึงจาก Apps Script ฟังก์ชัน getAllHistory
 function showAllHist(){
-  $('hdt').textContent='ประวัติแก้ไขทั้งหมด';
+  $('hdt').textContent='ประวัติแก้ไขทั้งหมด';const tk=++HTOK;
   $('hbd').innerHTML='<div class="empty">กำลังโหลด…</div>';$('hist').style.display='flex';
   GS.withSuccessHandler(rs=>{
+    if(tk!==HTOK||$('hist').style.display==='none')return;   // เปลี่ยนไปหน้าอื่นแล้ว (เช่น กด หมายเหตุ ระหว่างโหลด) ไม่ต้องทับ
     rs=rs||[];
     if(!rs.length){$('hbd').innerHTML='<div class="empty">ยังไม่มีประวัติการแก้ไข</div>';return;}
     const draw=q=>{
@@ -2327,7 +2344,7 @@ function showAllHist(){
     };
     $('hbd').innerHTML='<div style="display:flex;gap:10px;align-items:center;padding:10px 0 6px;position:sticky;top:0;background:#fff;z-index:4"><input id="hq" placeholder="ค้นหา รหัส Asset / ช่อง / ผู้แก้ไข / วันที่" style="flex:1"><span id="hcnt" style="color:var(--mut);font-size:13px;white-space:nowrap"></span></div><table class="hall"><thead><tr><th>วันที่แก้ไข</th><th>รหัส Asset</th><th>ช่อง</th><th>ค่าเดิม → ค่าใหม่</th><th>ผู้แก้ไข</th></tr></thead><tbody id="hrows"></tbody></table>';
     draw('');$('hq').oninput=e=>draw(e.target.value);
-  }).withFailureHandler(e=>{const m=String(e&&e.message||e);$('hbd').innerHTML='<div class="empty bad">'+(/not a function|unknown|ไม่พบ/i.test(m)?'ฝั่ง Apps Script ยังไม่มีฟังก์ชัน getAllHistory (และ gs_getAllHistory) ต้องเพิ่มใน Code.gs แล้ว Deploy ใหม่':esc(m))+'</div>';}).getAllHistory();
+  }).withFailureHandler(e=>{if(tk!==HTOK)return;const m=String(e&&e.message||e);$('hbd').innerHTML='<div class="empty bad">'+(/not a function|unknown|ไม่พบ/i.test(m)?'ฝั่ง Apps Script ยังไม่มีฟังก์ชัน getAllHistory (และ gs_getAllHistory) ต้องเพิ่มใน Code.gs แล้ว Deploy ใหม่':esc(m))+'</div>';}).getAllHistory();
 }
 $('hx').onclick=()=>$('hist').style.display='none';
 // คลิกรหัส Asset ในตาราง Spare -> ปิดตาราง แล้วเปิดเครื่องนั้นให้แก้ไขได้ทันที
@@ -2946,6 +2963,9 @@ function brnClosed(){
   new MutationObserver(upd).observe(m,{childList:true,characterData:true,subtree:true});
   m.addEventListener('click',()=>{clearTimeout(t);show(false);});
 })();
+// ความสูงแถบปุ่มด้านบน (ใช้วางแถวปุ่ม Filter ที่ค้างอยู่ใต้แถบ)
+(function(){const set=()=>{const m=document.querySelector('.modes');if(m)document.documentElement.style.setProperty('--mh',Math.round(m.getBoundingClientRect().height)+'px');};
+  set();window.addEventListener('resize',set);window.addEventListener('load',set);setTimeout(set,800);})();
 $('bb').onclick=()=>{brnTab('bb');showBranchCounts();};
 $('bo').onclick=()=>{brnTab('bo');showOsOffice();};
 new MutationObserver(()=>{if($('brn').style.display==='none')brnClosed();}).observe($('brn'),{attributes:true,attributeFilter:['style']});
