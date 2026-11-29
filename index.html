@@ -962,6 +962,12 @@ html.ipad .ls{display:inline}
   html.tab main .top .modes{z-index:71}
   html.tab #fwrap{display:block}
   html.tab #fres{width:100%}
+  /* แท็บเล็ต: รายการด้านซ้าย 1 แถวต่อ 1 เครื่อง */
+  html.tab #fres #grid.grid{grid-template-columns:240px minmax(0,1fr)}
+  html.tab #grid .it{display:flex;align-items:baseline;gap:6px;white-space:nowrap;overflow:hidden;padding:4px 8px}
+  html.tab #grid .it b{display:inline;flex:0 0 auto;font-size:12.5px}
+  html.tab #grid .it span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:11.5px}
+
   /* แท็บเล็ต: ปรับพื้นที่กล่อง Filter ให้พอดีกับข้อมูล */
   html.tab #fbox{width:max-content;min-width:300px;max-width:94vw;flex:none}
   html.tab #fbox .fg{grid-template-columns:90px minmax(0,1fr);column-gap:8px;padding:3px 0;align-items:center}
