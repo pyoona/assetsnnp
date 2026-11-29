@@ -994,10 +994,9 @@ html.ipad .ls{display:inline}
 
   /* แท็บเล็ต: ปรับพื้นที่กล่อง Filter ให้พอดีกับข้อมูล */
   html.tab #fbox{width:max-content;min-width:300px;max-width:96vw;flex:none}
-  html.tab #fbox .fg{grid-template-columns:var(--fgw,max-content) minmax(0,1fr);column-gap:0;padding:0;align-items:stretch;border:1px solid #d5dcea;border-top:none;margin:0!important}
-  html.tab #fbox .fgh+.fg{border-top:1px solid #d5dcea}
-  html.tab #fbox .fg>b{display:flex;align-items:center;background:#f1f5fb;padding:6px 12px;border-right:2px solid #c3cde0;white-space:nowrap}
-  html.tab #fbox .fo{gap:4px 14px;align-items:center;flex-wrap:nowrap;overflow:visible;padding:6px 12px}
+  html.tab #fbox .fg{grid-template-columns:var(--fgw,150px) minmax(0,1fr);column-gap:10px;padding:3px 0;align-items:center;margin:0!important}   /* TL: แบ่งคอลัมน์แบบเดียวกับหน้าจอคอม */
+  html.tab #fbox .fg>b{white-space:nowrap;padding-right:8px}
+  html.tab #fbox .fo{gap:4px 14px;align-items:center;flex-wrap:nowrap;overflow:visible;padding:2px 0}
   html.tab #fbox .fo.v{display:flex;flex-wrap:nowrap;grid-template-columns:none;gap:4px 14px;align-items:center}
   /* วาดกล่อง checkbox เอง เพื่อให้ Safari/iPad กับ Chrome เว้นระยะเท่ากัน */
   html.tab #fbox .fo input[type=checkbox]{-webkit-appearance:none;appearance:none;width:13px;height:13px;margin:0!important;padding:0!important;flex:0 0 auto;position:relative;top:1px;border:1px solid #64748b;border-radius:2px;background:#fff;cursor:pointer}
@@ -1006,7 +1005,7 @@ html.ipad .ls{display:inline}
   html.tab #fbox .fo label{display:inline-flex;align-items:center;gap:3px;line-height:1.15;padding:1px 0;flex:0 0 auto;white-space:nowrap}
   html.tab #fbox .fo label .lf,html.tab #fbox .fo label .ls,html.tab #fbox .fo label span{margin:0;padding:0}
   /* แท็บเล็ต: ตัวหนังสือในกล่อง Filter ลด 4px */
-  html.tab #fbox .fgh{font-size:14px!important;margin:16px 0 0!important;padding:4px 10px 3px!important;background:#fff}
+  html.tab #fbox .fgh{font-size:14px!important;margin:12px 0 3px!important;padding:0 2px 2px!important}
   html.tab #fbox .fh+.fgh{margin-top:8px!important}
   html.tab #fbox label,html.tab #fbox label.lic{font-size:14px!important}
   html.tab #fbox .fg>b{font-size:14px!important}
