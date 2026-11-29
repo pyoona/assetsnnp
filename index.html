@@ -954,10 +954,19 @@ html.ipad .ls{display:inline}
   html.tab main .top .modes .savebox #rf{display:none!important}   /* ซ่อนปุ่ม Refresh บนแท็บเล็ตแนวนอน */
   html.tab main .top .modes #stats .r{border:0;padding:0;gap:5px}
   html.tab main .top .modes #stats .r.s{padding-left:0}
+  /* แท็บเล็ต: กด Filter แล้วเปิดกล่องเป็น popup กลางจอ */
+  html.tab #fbox{position:fixed;left:8px;top:var(--ftop,64px);transform:none;z-index:70;max-height:calc(100vh - var(--ftop,64px) - 10px);overflow:auto;background:#fff;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 12px 40px rgba(15,23,42,.35);padding:22px 12px 10px;display:none}
+  html.tab #fbox.show{display:block}
+  html.tab #fbkd{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:69}
+  html.tab #fbox #fclose{position:absolute;right:6px;top:4px;width:22px;height:22px;padding:0;line-height:1;border:1px solid #cbd5e1;border-radius:6px;background:#fff;color:#334155;font-size:13px;font-weight:700;cursor:pointer;z-index:2}
+  html.tab main .top .modes{z-index:71}
+  html.tab #fwrap{display:block}
+  html.tab #fres{width:100%}
   /* แท็บเล็ต: ปรับพื้นที่กล่อง Filter ให้พอดีกับข้อมูล */
-  html.tab #fbox{width:330px;max-width:none;flex:0 0 330px}
+  html.tab #fbox{width:max-content;min-width:300px;max-width:94vw;flex:none}
   html.tab #fbox .fg{grid-template-columns:90px minmax(0,1fr);column-gap:8px;padding:3px 0;align-items:center}
-  html.tab #fbox .fo{gap:3px 10px;align-items:center}
+  html.tab #fbox .fo{gap:3px 10px;align-items:center;flex-wrap:nowrap;overflow:visible}
+  html.tab #fbox .fo.v{display:flex;flex-wrap:nowrap;grid-template-columns:none;gap:3px 10px;align-items:center}
   /* วาดกล่อง checkbox เอง เพื่อให้ Safari/iPad กับ Chrome เว้นระยะเท่ากัน */
   html.tab #fbox .fo input[type=checkbox]{-webkit-appearance:none;appearance:none;width:10px;height:10px;margin:0!important;padding:0!important;flex:0 0 auto;position:relative;top:1px;border:1px solid #64748b;border-radius:2px;background:#fff;cursor:pointer}
   html.tab #fbox .fo input[type=checkbox]:checked{background:#0a3dff;border-color:#0a3dff}
@@ -1224,7 +1233,22 @@ function locChoices(b,v){
   return o;
 }
 // ผูกปุ่มโหมดไว้ก่อนสุด เพื่อให้กดได้เสมอ แม้ส่วนอื่นของสคริปต์จะมีปัญหา
-document.querySelectorAll('.modes>button').forEach(b=>b.addEventListener('click',()=>setMode(+b.id.slice(1))));
+// popup Filter (เฉพาะ iPad/tablet)
+function isTabUI(){return document.documentElement.classList.contains('tab');}
+function fpop(on){
+  if(!isTabUI()){$('fbox').classList.remove('show');const k=$('fbkd');if(k)k.remove();return;}
+  const fb=$('fbox');fb.classList.toggle('show',!!on);
+  let k=$('fbkd');
+  if(on){if(!k){k=document.createElement('div');k.id='fbkd';k.onclick=()=>fpop(false);document.body.appendChild(k);}const m=document.querySelector('.modes');if(m)fb.style.setProperty('--ftop',Math.round(m.getBoundingClientRect().bottom+6)+'px');fb.scrollTop=0;}
+  else if(k)k.remove();
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fbox').classList.contains('show'))fpop(false);});
+document.querySelectorAll('.modes>button').forEach(b=>b.addEventListener('click',()=>{
+  const m=+b.id.slice(1);
+  if(m===3&&mode===3&&isTabUI()){fpop(!$('fbox').classList.contains('show'));return;}
+  setMode(m);
+  if(m===3&&isTabUI())fpop(true);
+}));
 
 // ===== ตั้งค่าตรงนี้ =====
 // วาง Web app URL ของ Apps Script (ลงท้ายด้วย /exec) เพื่อใช้ข้อมูลจริงเมื่อเปิดจาก GitHub Pages
@@ -1532,6 +1556,7 @@ function buildFilters(){
       '</div></div>';
   });
   $('fbox').innerHTML=h;
+  if(isTabUI()){const b=document.createElement('button');b.id='fclose';b.type='button';b.textContent='✕';b.title='ปิด';b.onclick=()=>fpop(false);$('fbox').appendChild(b);}
 }
 // สร้างตัวกรองใหม่จากข้อมูลล่าสุด (ค่าใหม่ในชีตจะมี checkbox เพิ่มเองอัตโนมัติ) โดยคงที่ติ๊กไว้เดิม
 function rebuildFilters(){
@@ -2256,6 +2281,7 @@ function resetMode(k){
 }
 function setMode(m){
   $('fwrap').classList.remove('picked');
+  if(m!==3)fpop(false);
   mode=m;cur=null;$('panel2').hidden=true;$('sv').disabled=true;$('hs').disabled=true;$('msg').textContent='';
   [1,2,3].filter(k=>k!==m).forEach(resetMode);
   $('panel').innerHTML='<div class="empty">เลือกเครื่องเพื่อดูและแก้ไข</div>';$('panel2').innerHTML='';$('hist').style.display='none';
