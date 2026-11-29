@@ -373,6 +373,8 @@ header{background:#0f172a;border-bottom:4px solid var(--acc)}
 /* ปุ่มสรุปข้อมูลสาขา / OS-Office = ม่วงอ่อน */
 .bgrp #bb,.bgrp #bo{background:#fff;color:#0033ff;border:1px solid #0033ff;border-radius:6px;padding:6px 10px;font-weight:600;cursor:pointer}
 .bgrp #bb:hover,.bgrp #bo:hover{background:#0033ff;color:#fff}
+.bgrp #bb.on,.bgrp #bo.on{background:#0033ff;color:#fff}
+@media(hover:none){.bgrp #bb:not(.on):hover,.bgrp #bo:not(.on):hover{background:#fff;color:#0033ff}}
 /* ปุ่มล้างตัวกรอง = ขาวขอบแดง (แยกจากหัวกลุ่มสีน้ำเงิน) */
 #fclr{background:#fff;border:2px solid #ff0000;color:#ff0000;font-weight:800}
 #fclr:hover{background:#ff0000;border-color:#ff0000;color:#fff}
@@ -1256,7 +1258,7 @@ function fpop(on){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('fbox').classList.contains('show'))fpop(false);});
 document.querySelectorAll('.modes>button').forEach(b=>b.addEventListener('click',()=>{
   const m=+b.id.slice(1);
-  if(m===3&&mode===3&&isTabUI()){fpop(!$('fbox').classList.contains('show'));return;}
+  if(m===3&&mode===3&&isTabUI()&&!$('bb').classList.contains('on')&&!$('bo').classList.contains('on')){fpop(!$('fbox').classList.contains('show'));return;}
   setMode(m);
   if(m===3&&isTabUI())fpop(true);
 }));
@@ -2293,6 +2295,8 @@ function resetMode(k){
 function setMode(m){
   $('fwrap').classList.remove('picked');
   if(m!==3)fpop(false);
+  if($('brn').style.display&&$('brn').style.display!=='none'){try{closeBrs();}catch(e){}$('brn').style.display='none';}
+  ['bb','bo'].forEach(i=>{const x=$(i);if(x)x.classList.remove('on');});
   mode=m;cur=null;$('panel2').hidden=true;$('sv').disabled=true;$('hs').disabled=true;$('msg').textContent='';
   [1,2,3].filter(k=>k!==m).forEach(resetMode);
   $('panel').innerHTML='<div class="empty">เลือกเครื่องเพื่อดูและแก้ไข</div>';$('panel2').innerHTML='';$('hist').style.display='none';
@@ -2853,8 +2857,21 @@ function fitOsOffice(){
   }
 }
 window.addEventListener('resize',()=>{const m=$('brn'); if(m.classList.contains('os')&&m.style.display!=='none')fitOsOffice();});
-$('bb').onclick=showBranchCounts;
-$('bo').onclick=showOsOffice;
+// สลับแท็บ: เปิด ข้อมูลเครื่องแต่ละสาขา / OS-MS Office แล้ว reset แท็บก่อนหน้า (ทุกอุปกรณ์)
+function brnTab(id){
+  fpop(false);$('hist').style.display='none';
+  resetMode(mode);setMode(mode);
+  document.querySelectorAll('.modes>button').forEach(b=>b.classList.remove('on'));
+  ['bb','bo'].forEach(i=>$(i).classList.toggle('on',i===id));
+}
+function brnClosed(){
+  if(!$('bb').classList.contains('on')&&!$('bo').classList.contains('on'))return;
+  ['bb','bo'].forEach(i=>$(i).classList.remove('on'));
+  [1,2,3].forEach(k=>$('m'+k).classList.toggle('on',mode==k));
+}
+$('bb').onclick=()=>{brnTab('bb');showBranchCounts();};
+$('bo').onclick=()=>{brnTab('bo');showOsOffice();};
+new MutationObserver(()=>{if($('brn').style.display==='none')brnClosed();}).observe($('brn'),{attributes:true,attributeFilter:['style']});
 $('bx').onclick=()=>{closeBrs();$('brn').style.display='none';};
 $('brn').onclick=e=>{if(e.target===$('brn')){closeBrs();$('brn').style.display='none';}};
 </script>
