@@ -881,9 +881,9 @@ main{max-width:1564px;padding-right:14px}
 .ls{display:none}
 html.ipad .lf{display:none}
 html.ipad .ls{display:inline}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:10000;max-width:calc(100vw - 32px);padding:12px 22px;border-radius:10px;font-weight:700;font-size:16px;color:#fff;background:#15803d;box-shadow:0 6px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+#toast{position:fixed;left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%) scale(.96);text-align:center;z-index:10000;max-width:calc(100vw - 32px);padding:12px 22px;border-radius:10px;font-weight:700;font-size:16px;color:#fff;background:#15803d;box-shadow:0 6px 22px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 #toast.bad{background:#b91c1c}
-#toast.on{opacity:1;transform:translateX(-50%)}
+#toast.on{opacity:1;transform:translate(-50%,-50%)}
 #panel .cbl .no.ch{position:sticky;top:0;background:#e1ecff;color:#12308f;font-weight:700;font-size:12px;border-bottom:1px solid #9ec5fe}
 #panel .cbl .no.ch.lc{background:#dcfce7;color:#0033ff;border-bottom-color:#86efac}
 /* รายการ dropdown: กว้างตามข้อความ บรรทัดเดียว (ช่องกรอกยังกว้างเท่าเดิม) */
@@ -2957,7 +2957,7 @@ function brnClosed(){
 (function(){const m=$('msg');if(!m)return;let t=null;
   const show=on=>{if(m.classList.contains('show')!==on)m.classList.toggle('show',on);};
   const upd=()=>{clearTimeout(t);const tx=m.textContent.trim();
-    if(!tx){show(false);return;}
+    if(!tx||$('toast').classList.contains('on')){show(false);return;}   // มีกล่อง toast กลางจออยู่แล้ว ไม่ต้องซ้อนอีกกล่อง
     show(true);if(/(…|\.\.\.)$/.test(tx))return;
     t=setTimeout(()=>show(false),m.classList.contains('bad')?6000:2500);};
   new MutationObserver(upd).observe(m,{childList:true,characterData:true,subtree:true});
