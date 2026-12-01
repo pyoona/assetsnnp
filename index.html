@@ -1023,6 +1023,9 @@ html.ipad .ls{display:inline}
 /* ===== ทุกอุปกรณ์: ข้อความสถานะแสดงกลางหน้าจอ ===== */
 #msg#msg{position:fixed!important;left:50%!important;top:50%!important;right:auto!important;bottom:auto!important;transform:translate(-50%,-50%);z-index:90;margin:0;padding:14px 26px;font-size:16px;font-weight:600;white-space:normal;width:auto;max-width:min(560px,90vw);text-align:center;flex:none;background:#fff;border:2px solid currentColor;border-radius:12px;box-shadow:0 12px 36px rgba(15,23,42,.28);opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;pointer-events:none;color:#334155}
 #msg#msg.ok{color:var(--ok)}#msg#msg.bad{color:var(--err)}
+/* กล่องข้อความกลางจอ: แบบเดียวกับกล่องแจ้งเตือน Save (พื้นสีทึบ ตัวหนังสือขาวตัวหนา) */
+#msg#msg{background:#b91c1c!important;color:#fff!important;border:0!important;border-radius:10px;font-weight:700;box-shadow:0 6px 22px rgba(0,0,0,.35)}
+#msg#msg.ok{background:#15803d!important}
 #msg#msg.show{display:block;opacity:1;visibility:visible;pointer-events:auto;cursor:pointer}
 
 /* ===== คอม/Notebook: ตัวหนังสือในกล่อง Filter ลด 1px ===== */
