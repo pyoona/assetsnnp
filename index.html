@@ -2331,7 +2331,7 @@ function showNotes(){
 // ติ๊ก Status = Spare: แสดงตารางกลางจอ เครื่องละ 1 แถว ตามคอลัมน์ 1-12 (ตามเครื่องที่ผ่านตัวกรองตอนนี้)
 function showSpare(){
   const ai=ASSET(),gv=(r,n)=>{const i=col(n);return i<0?'':String(r.v[i]==null?'':r.v[i]).trim();};
-  const cols=[['รหัส Asset',r=>'<a class="sa" data-n="'+r.n+'" title="คลิกเพื่อเปิดดู/แก้ไข">'+esc(String(r.v[ai]??''))+'</a>',1],['Status',r=>gv(r,'StatusN')||'ว่าง'],['การตรวจเครื่อง',r=>gv(r,'การตรวจเครื่อง')||'ว่าง'],['ผู้ถือครอง',r=>gv(r,'ผู้ถือครอง')||'ว่าง'],['สาขา',r=>gv(r,'สาขา')],['Location',r=>gv(r,'Location')],['Model',r=>gv(r,'Model')],['CPU',r=>gv(r,'CPU')],['RAM',r=>gv(r,'Ram')],['Harddisk',r=>gv(r,'Harddisk')],['Window',r=>gv(r,'Window')],['MS Office',r=>gv(r,'MS Office')],['หมายเหตุ',r=>gv(r,'หมายเหตุ'),'nt']];
+  const cols=[['รหัส Asset',r=>'<a class="sa" data-n="'+r.n+'" title="คลิกเพื่อเปิดดู/แก้ไข">'+esc(String(r.v[ai]??''))+'</a>',1],['Status',r=>gv(r,'StatusN')||'ว่าง'],['การตรวจเครื่อง',r=>gv(r,'การตรวจเครื่อง')||'ว่าง'],['ผู้ถือครอง',r=>gv(r,'ผู้ถือครอง')||'ว่าง'],['สาขา',r=>gv(r,'สาขา')],['Location',r=>gv(r,'Location')],['Costcenter',r=>gv(r,'Costcenter_Name')],['Model',r=>gv(r,'Model')],['CPU',r=>gv(r,'CPU')],['RAM',r=>gv(r,'Ram')],['Harddisk',r=>gv(r,'Harddisk')],['Window',r=>gv(r,'Window')],['MS Office',r=>gv(r,'MS Office')],['หมายเหตุ',r=>gv(r,'หมายเหตุ'),'nt']];
   const rows=(filterRows()||[]).slice().sort((a,b)=>String(a.v[ai]).localeCompare(String(b.v[ai]),'th',{numeric:true}));
   // แยกหัวข้อตามประเภทเครื่อง: PC, NB แล้วตามด้วยประเภทอื่น (เช่น SP) · ไม่ระบุ = "อื่น ๆ"
   const gk=r=>compType(r)||'อื่น ๆ',order=['PC','NB'],gs={};rows.forEach(r=>(gs[gk(r)]=gs[gk(r)]||[]).push(r));
