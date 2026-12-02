@@ -1087,6 +1087,12 @@ html.ipad .ls{display:inline}
 #brn.os .os2{display:flex;gap:24px;align-items:flex-start}
 #brn.os .os2>table{flex:0 0 auto;width:auto!important;margin-top:8px!important}
 @media(max-width:1100px){#brn.os .os2{flex-direction:column;gap:calc(var(--py) + 4px)}#brn.os .os2>table{width:100%!important;margin-top:0!important}}   /* จอแคบ/TL แนวตั้ง: ซ้อนบนล่าง */
+
+/* ===== ตาราง Status: Spare ขยายเกือบเต็มจอ (เว้นขอบ 12px) ===== */
+#hist .box.spbox:has(table.hall){width:calc(100vw - 24px)!important;max-width:none!important;min-width:0!important}
+
+/* ===== ตาราง Status: Spare: ข้อมูลในตาราง 11px (หัวตาราง/หัวกลุ่มคงเดิม) ===== */
+@media(min-width:641px){#hist table.hall.hspare:not(.hnote) tbody td:not([colspan]),#hist table.hall.hspare:not(.hnote) tbody td:not([colspan]) *{font-size:11px!important}}
 </style>
 </head>
 <body>
