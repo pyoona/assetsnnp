@@ -1069,6 +1069,19 @@ html.ipad .ls{display:inline}
   html:not(.tab) #fres{align-self:stretch;display:flex;flex-direction:column}
   html:not(.tab) #fres>#grid{flex:1 1 auto;align-content:start;align-items:start}
 }
+
+/* ===== หมายเหตุ: กล่องและคอลัมน์ขนาดคงที่ ไม่ยืดหดตามผลค้นหา (คอม/TL) ===== */
+@media(min-width:641px){
+  #hist .box:has(table.hnote){width:min(1280px,calc(100vw - 24px));min-width:0;max-width:none;height:calc(100vh - 48px);max-height:calc(100vh - 48px)}
+  #hist table.hnote{width:100%;table-layout:fixed}
+  #hist table.hnote th:nth-child(1),#hist table.hnote td:nth-child(1){width:21%}
+  #hist table.hnote th:nth-child(2),#hist table.hnote td:nth-child(2){width:9%}
+  #hist table.hnote th:nth-child(3),#hist table.hnote td:nth-child(3){width:13%}
+  #hist table.hnote th:nth-child(4),#hist table.hnote td:nth-child(4){width:19%}
+  #hist table.hnote th:nth-child(5),#hist table.hnote td:nth-child(5){width:38%;min-width:0;max-width:none}
+  #hist table.hnote td{white-space:normal;overflow-wrap:anywhere}
+}
+@media(max-width:640px){#hist .box:has(table.hnote){height:85vh;height:85dvh}}
 </style>
 </head>
 <body>
