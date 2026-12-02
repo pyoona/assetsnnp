@@ -1082,6 +1082,11 @@ html.ipad .ls{display:inline}
   #hist table.hnote td{white-space:normal;overflow-wrap:anywhere}
 }
 @media(max-width:640px){#hist .box:has(table.hnote){height:85vh;height:85dvh}}
+
+/* ===== ข้อมูล OS-MS Office: แสดง 2 ตาราง ซ้าย (OS) - ขวา (MS Office) · มือถือเรียงบนล่างเหมือนเดิม ===== */
+#brn.os .os2{display:flex;gap:24px;align-items:flex-start}
+#brn.os .os2>table{flex:0 0 auto;width:auto!important;margin-top:8px!important}
+@media(max-width:1100px){#brn.os .os2{flex-direction:column;gap:calc(var(--py) + 4px)}#brn.os .os2>table{width:100%!important;margin-top:0!important}}   /* จอแคบ/TL แนวตั้ง: ซ้อนบนล่าง */
 </style>
 </head>
 <body>
@@ -2921,7 +2926,7 @@ function showSoftware(title,cols,fit){
       return `<tr><td>${esc(v)}</td>${bs.map(b=>`<td>${o[b]||0}</td>`).join('')}<td><b>${o.t}</b></td></tr>`;}).join('');
     return `<table class="${k?'t2':''}" style="margin-top:8px"><thead><tr><th>${esc(title)}</th>${bs.map(b=>`<th>${esc(BRN_LABEL[b]||b)}</th>`).join('')}<th>รวม</th></tr></thead><tbody>${rows||'<tr><td colspan="'+(bs.length+2)+'">ไม่มีข้อมูล</td></tr>'}<tr class="tot"><td>รวมทั้งหมด</td>${bs.map(b=>`<td>${T[b]||0}</td>`).join('')}<td>${T.t}</td></tr></tbody></table>`;
   };
-  $('bbd').innerHTML=cols.map(tbl).join('<div class="gap"></div>');
+  $('bbd').innerHTML=(fit&&cols.length===2)?'<div class="os2">'+cols.map(tbl).join('')+'</div>':cols.map(tbl).join('<div class="gap"></div>');   // ข้อมูล OS-MS Office: 2 ตาราง ซ้าย-ขวา
   closeBrs();
   $('brn').classList.add('os');
   $('brn').style.display='flex';
