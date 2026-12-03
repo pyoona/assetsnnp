@@ -1093,6 +1093,15 @@ html.ipad .ls{display:inline}
 
 /* ===== ตาราง Status: Spare: ข้อมูลในตาราง 11px (หัวตาราง/หัวกลุ่มคงเดิม) ===== */
 @media(min-width:641px){#hist table.hall.hspare:not(.hnote) tbody td:not([colspan]),#hist table.hall.hspare:not(.hnote) tbody td:not([colspan]) *{font-size:11px!important}}
+
+/* ===== หน้าจอคอม: หน้า ค้นหา / เลือกตามสาขา — รายการเครื่อง รหัส Asset + ผู้ใช้งาน บรรทัดเดียวเสมอ (หน้า Filter ยังตัดขึ้นบรรทัดได้) ===== */
+@media(min-width:641px){
+  html:not(.tab) .bars>#grid.grid{grid-template-columns:fit-content(520px) minmax(0,1fr)!important}
+  html:not(.tab) .bars>#grid .list{overflow-x:auto}
+  html:not(.tab) .bars>#grid .it{flex-wrap:nowrap;white-space:nowrap;width:max-content;min-width:100%}
+  html:not(.tab) .bars>#grid .it span{flex:0 0 auto;overflow-wrap:normal}
+  html:not(.tab) .bars>#grid .list .head{width:max-content;min-width:100%}
+}
 </style>
 </head>
 <body>
