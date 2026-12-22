@@ -1189,7 +1189,7 @@ dbg('[1] สคริปต์เริ่มทำงาน');
 // [ชื่อคอลัมน์ใน Sheet, ชื่อที่แสดง, ชนิด (d=Dropdown, t=จิ้มแล้วแก้ไขได้, r=แสดงอย่างเดียว), 1=ใช้คอลัมน์ล่าสุดถ้าชื่อซ้ำ]
 const GROUPS = [
   ['ข้อมูลการใช้งาน', [['StatusN','Status','d'],['การตรวจเครื่อง','การตรวจเครื่อง','d'],['ผู้ถือครอง','ผู้ถือครอง','c'],['EmpId','รหัสพนักงาน','r'],['Login User','Login User','c'],['สาขา','สาขา','c'],['Location','Location','d'],['ส่ง Audit','ส่ง Audit','d'],['ใบถือครองทรัพย์สิน','ใบถือครองทรัพย์สิน','c'],['Costcenter_Name','Costcenter','r']]],
-  ['Hardware', [['IT Asset No','รหัส Asset','r'],['Ax Asset No','รหัสบัญชี','c'],['Computername','Computername','t'],['Serial No','Serial No','t'],['Model','Model','r'],['CPU','CPU','d'],['Ram','RAM','d'],['Mainboard','Mainboard','d'],['Harddisk','Harddisk','d'],['VGA','VGA','d'],['IP Address','IP Address','c'],['Lan Mac address','Mac address','r']]],
+  ['Hardware', [['IT Asset No','รหัส Asset','r'],['Ax Asset No','รหัสบัญชี','c'],['Computername','Computername','t'],['Serial No','Serial No','t'],['Model','Model','r'],['CPU','CPU','d'],['Ram','RAM','d'],['Mainboard','Mainboard','d'],['Harddisk','Harddisk','d'],['VGA','VGA','d'],['IP Address','IP Address','c'],['Lan Mac address','Mac address','t']]],
   ['Standard Software', [['Window','Window','d'],['MS Office','MS Office','d'],['Product Key','Product Key','c'],['Update Product Key','Update Product Key','d'],['Antivirus','Antivirus','d']]],
   ['Additional Software', [['Additional Software','Additional Software','s']]],
   ['หมายเหตุ', [['หมายเหตุ','หมายเหตุ','t']]]
@@ -2076,7 +2076,7 @@ function open(n){
         c=`<div class="asw"><input type="hidden" data-i="${i}" value="${esc(v)}"><div class="awh"><span>ชื่อโปรแกรม</span><span>License / Key</span><span></span></div><div class="awl">${rs.map(r=>awRow(r[0],r[1])).join('')}</div><button type="button" class="awa">+ เพิ่มโปรแกรม</button></div>`;
       }else if(f[0]==='หมายเหตุ'){
         c=`<textarea data-i="${i}" rows="1">${esc(v)}</textarea>`;
-      }else c=`<input data-i="${i}" value="${esc(v)}"${f[2]==='r'&&!(['Costcenter_Name','Lan Mac address'].includes(f[0])&&!String(v??'').trim())?' readonly':''}${f[0]==='Lan Mac address'?' placeholder="เช่น 00:1A:2B:3C:4D:5E" autocomplete="off"':''}>`;   // Costcenter: ถ้าว่าง พิมพ์ใส่ได้ · ถ้ามีข้อมูลแล้ว แก้ไม่ได้
+      }else c=`<input data-i="${i}" value="${esc(v)}"${f[2]==='r'&&!(f[0]==='Costcenter_Name'&&!String(v??'').trim())?' readonly':''}${f[0]==='Lan Mac address'?' placeholder="เช่น 00:1A:2B:3C:4D:5E" autocomplete="off"':''}>`;   // Costcenter: ถ้าว่าง พิมพ์ใส่ได้ · ถ้ามีข้อมูลแล้ว แก้ไม่ได้
       const wc=(f[0]==='Product Key'?' kc':'')+(['StatusN','การตรวจเครื่อง','ส่ง Audit','ใบถือครองทรัพย์สิน','Antivirus','Update Product Key'].includes(f[0])?' upk upkb':'')+((f[0]==='หมายเหตุ'||f[0]==='Additional Software')?' wfull':'')+(f[0]==='Additional Software'?' aswc':'');
       h+=`<div${wc?' class="'+wc.trim()+'"':''}><label>${f[1]}</label>${c}</div>`;
     });
@@ -2281,7 +2281,7 @@ function save(){
     try{if(licCh){licSync(cur.v[ASSET()],oO,oK,nO,nK);licOpts();}buildLinks();rebuildFilters();buildStats();render();}catch(e){}
     $('sv').disabled=false;m.className='ok';m.textContent='บันทึกแล้ว '+r.saved+' ช่อง';toast('✓ บันทึกแล้ว '+r.saved+' ช่อง');
     document.querySelectorAll('#panel .chg,#panel2 .chg').forEach(x=>x.classList.remove('chg'));
-    ['Costcenter_Name','Lan Mac address'].forEach(n=>{const e=document.querySelector('#panel input[data-i="'+col(n)+'"]');if(e&&String(e.value).trim())e.readOnly=true;});   // เพิ่มได้อย่างเดียว: บันทึกแล้วล็อกทันที
+    ['Costcenter_Name'].forEach(n=>{const e=document.querySelector('#panel input[data-i="'+col(n)+'"]');if(e&&String(e.value).trim())e.readOnly=true;});   // เพิ่มได้อย่างเดียว: บันทึกแล้วล็อกทันที
   }).withFailureHandler(e=>{svDone=true;clearTimeout(t1);clearTimeout(t2);$('sv').disabled=false;$('hs').disabled=false;m.className='bad';m.textContent=e.message;toast('บันทึกไม่สำเร็จ: '+e.message,1);})
   .saveRow(cur.n,cur.v[ASSET()],ch);
   });
