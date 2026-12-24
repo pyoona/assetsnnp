@@ -1581,6 +1581,7 @@ const FILTERS=[
   {k:'Window',c:'Window'},
   {k:'MS Office',c:'MS Office',v:1},
   {k:'Antivirus',c:'Antivirus',dd:1,force:ANTI_FORCED},
+  {k:'Additional Software',aw:1},   // dropdown ชื่อโปรแกรม (แยกจากคอลัมน์ Additional Software ที่คั่นด้วย , ) · เลือกแล้วแสดงเครื่องที่มีโปรแกรมนั้น
   {gh:'Network'},
   {grp:'Network',lbl:'IP Address',items:[
     // ทั้ง 4 รายการดึงจากคอลัมน์ IP Address เท่านั้น
@@ -1650,6 +1651,17 @@ function buildFilters(){
       });
       h+=hh+'</div></div>'; return;
     }
+    if(f.aw){
+      const i=H.indexOf('Aditional Software')>=0?H.indexOf('Aditional Software'):H.indexOf('Additional Software'); if(i<0)return;
+      const disp=new Map();   // ชื่อที่แสดง (ไม่สนตัวพิมพ์เล็ก/ใหญ่ เช่น Anydesk = AnyDesk)
+      const names=r=>{const o=[];String(r.v[i]||'').split(/\r?\n|\s*,\s*/).forEach(x=>{const n=x.split('|')[0].trim();if(!n)return;const k=n.toLowerCase();if(!disp.has(k))disp.set(k,n);if(!o.includes(k))o.push(k);});return o.length?o:[''];};
+      R.forEach(names);
+      const j=FIL.length; FIL.push({k:f.k,get:r=>names(r).join(', '),multi:names,raw:r=>String(r.v[i]??'')}); SEL.push(new Set());
+      const ks=[...disp.keys()].sort((x,y)=>disp.get(x).localeCompare(disp.get(y),'th',{sensitivity:'base'}));
+      h+=`<div class="fg"><b>${f.k}</b><div><select class="fsel" data-s="${j}"><option value="__NONE__">-- ทั้งหมด --</option><option value="">(ว่าง)</option>`+
+        ks.map(k=>`<option value="${esc(k)}">${esc(disp.get(k))}</option>`).join('')+'</select></div></div>';
+      return;
+    }
     let get=f.g;
     if(f.opts){
       // หัวข้อที่มีตัวเลือกกำหนดตายตัว (เลือกหลายตัว = ตัวใดตัวหนึ่ง)
@@ -1698,7 +1710,7 @@ function rebuildFilters(){
     $('fbox').querySelectorAll('input[data-f="'+j+'"],input[data-tg="'+j+'"]').forEach(x=>{
       x.checked=x.dataset.tg!==undefined?true:SEL[j].has(x.value);
     });
-    const sl=$('fbox').querySelector('select[data-s="'+j+'"]'); if(sl&&arr[0])sl.value=arr[0];
+    const sl=$('fbox').querySelector('select[data-s="'+j+'"]'); if(sl&&arr.length)sl.value=arr[0];
   });
   updFx();
 }
@@ -1706,7 +1718,7 @@ function rebuildFilters(){
 function filterRows(){
   const act=SEL.map((s,j)=>s.size?j:-1).filter(j=>j>=0);
   if(!act.length)return null;
-  return R.filter(r=>act.every(j=>SEL[j].has(ALL)||SEL[j].has(FIL[j].get(r))));
+  return R.filter(r=>act.every(j=>SEL[j].has(ALL)||(FIL[j].multi?FIL[j].multi(r).some(x=>SEL[j].has(x)):SEL[j].has(FIL[j].get(r)))));
 }
 $('fbox').onchange=e=>{
   const t=e.target;
